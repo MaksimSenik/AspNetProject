@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Valoffe</title>
     <script type="importmap"></script>
+    @await RenderSectionAsync("AboutStyle", false)
+    @await RenderSectionAsync("IndexStyle", false)
+    @await RenderSectionAsync("BioStyle", false)
+    @await RenderSectionAsync("LogInStyle", false)
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    @await RenderSectionAsync("AboutStyle", false);
-    @await RenderSectionAsync("IndexStyle", false);
-    @await RenderSectionAsync("BioStyle", false);
     <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
 </head>
 <body>
@@ -22,6 +23,7 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <!-- Основные ссылки (слева) -->
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
@@ -35,8 +37,49 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Bio" asp-action="Bio">Bio</a>
                         </li>
-                        
                     </ul>
+
+
+                    @* <!-- Блок авторизации / Профиля Valorant на чистом ASP.NET -->
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <div class="val-profile-menu">
+                            <input type="checkbox" id="profile-toggle" class="val-toggle">
+
+                            <label for="profile-toggle" class="val-profile-btn">
+                                <div class="val-avatar">
+                                    <!-- Генерируем аватарку по имени пользователя -->
+
+                                </div>
+                                <!-- Выводим имя текущего пользователя капсом -->
+                                <span class="val-username">@User.Identity.Name?.ToUpper()</span>
+                                <span class="val-arrow"></span>
+                            </label>
+
+                            <ul class="val-dropdown">
+                                <li class="val-dropdown-item">
+                                    <a asp-controller="Profile" asp-action="Index">MY PROFILE</a>
+                                </li>
+                                <li class="val-dropdown-item">
+                                    <a asp-controller="Profile" asp-action="Settings">SETTINGS</a>
+                                </li>
+                                <li class="val-border-divider"></li>
+                                <li class="val-dropdown-item val-logout">
+                                    <!-- Обычная чистая ссылка на ваш экшен выхода в контроллере -->
+                                    <a asp-controller="Account" asp-action="Logout">LOGOUT</a>
+                                </li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    { *@
+                        <!-- Кнопка входа ведет на ваш обычный контроллер AccountController -->
+                        <a asp-controller="LogIn" asp-action="LogIn" class="val-login-btn">
+                            <span>LOGIN</span>
+                        </a>
+                    @* } *@
+
+
                 </div>
             </div>
         </nav>
@@ -47,7 +90,6 @@
         </main>
     </div>
 
-    
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

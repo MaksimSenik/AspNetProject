@@ -8,7 +8,7 @@ namespace WebApplication1.Controllers
     {
         public static List<Bio> bios = new List<Bio>();
 
-        private static readonly string connectionString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=\"C:\\Users\\Взрослая академия\\Desktop\\Новая папка (2)\\AspNetProject\\WebApplication1\\DataBase\\Database1.mdf\";Integrated Security=True";
+        private static readonly string connectionString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=\"C:\\Users\\Взрослая академия\\Desktop\\Новая папка\\AspNetProject\\WebApplication1\\DataBase\\Database1.mdf\";Integrated Security=True";
 
         public static List<Bio> GetBios() 
         {

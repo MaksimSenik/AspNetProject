@@ -1,0 +1,28 @@
+﻿@using WebApplication1.Models
+@{
+    ViewData["Title"] = "LogIn";
+}
+@section LogInStyle
+{
+    <link rel="stylesheet" href="~/css/LogInStyle.css" />
+}
+
+<div class="val-login-container">
+    <form asp-action="Log_In" asp-controller="LogIn" class="val-form">
+        <h2 class="val-form-title">IDENTIFICATION</h2>
+
+        <div class="val-input-group">
+            <label>LOGIN</label>
+            <input type="text" name="login" required autocomplete="off" />
+        </div>
+
+        <div class="val-input-group">
+            <label>PASSWORD</label>
+            <input type="password" name="password" required />
+        </div>
+
+        <div class="val-submit-group">
+            <input type="submit" value="LOG IN" class="val-btn-submit" />
+        </div>
+    </form>
+</div>

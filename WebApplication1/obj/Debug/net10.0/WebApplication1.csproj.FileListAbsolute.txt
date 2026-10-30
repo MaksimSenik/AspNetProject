@@ -229,8 +229,6 @@ C:\Users\Взрослая академия\Desktop\Новая папка\AspNetP
 C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\WebAppli.7D14BD69.Up2Date
 C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\WebApplication1.genruntimeconfig.cache
 C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\ref\WebApplication1.dll
-C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\556miamfr6-{0}-3su3366xza-3su3366xza.gz
-C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\yj9gmhg78t-{0}-a70w82kt8a-a70w82kt8a.gz
 C:\Users\Взрослая академия\Desktop\Новая папка (2)\AspNetProject\WebApplication1\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\Взрослая академия\Desktop\Новая папка (2)\AspNetProject\WebApplication1\bin\Debug\net10.0\appsettings.json
 C:\Users\Взрослая академия\Desktop\Новая папка (2)\AspNetProject\WebApplication1\bin\Debug\net10.0\WebApplication1.staticwebassets.runtime.json
@@ -368,3 +366,11 @@ C:\Users\Взрослая академия\Desktop\Новая папка (2)\Asp
 C:\Users\Взрослая академия\Desktop\Новая папка (2)\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\fn85dlu8a1-{0}-1u4k45vcar-1u4k45vcar.gz
 C:\Users\Взрослая академия\Desktop\Новая папка (2)\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\0x419ngdf3-{0}-wnycaqkece-wnycaqkece.gz
 C:\Users\Взрослая академия\Desktop\Новая папка (2)\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\wxw938u4is-{0}-8u3r87l3i3-8u3r87l3i3.gz
+C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\wxw938u4is-{0}-8u3r87l3i3-8u3r87l3i3.gz
+C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\0x419ngdf3-{0}-wnycaqkece-wnycaqkece.gz
+C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\bvmvm6h33s-{0}-a70w82kt8a-a70w82kt8a.gz
+C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\fn85dlu8a1-{0}-1u4k45vcar-1u4k45vcar.gz
+C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\m28hneoylp-{0}-dyjx89twm7-dyjx89twm7.gz
+C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\016e1bihsl-{0}-dyjx89twm7-dyjx89twm7.gz
+C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\556miamfr6-{0}-idq8q3r6s6-idq8q3r6s6.gz
+C:\Users\Взрослая академия\Desktop\Новая папка\AspNetProject\WebApplication1\obj\Debug\net10.0\compressed\nv9d84i5vc-{0}-trp84gi1hu-trp84gi1hu.gz

@@ -173,3 +173,180 @@ html, body {
     display: block !important;
     height: auto !important;
 }
+/* Подключаем шрифт Valorant или похожий технологичный */
+@import url('https://googleapis.com');
+
+:root {
+    --val-red: #ff4655;
+    --val-dark: #11141a;
+    --val-dark-accent: #1f2326;
+    --val-gray: #768079;
+    --val-white: #ece8e1;
+}
+
+/* Контейнер меню */
+.val-profile-menu {
+    position: relative;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 2px;
+    display: inline-block;
+    user-select: none;
+}
+
+/* Скрываем системный чекбокс */
+.val-toggle {
+    display: none;
+}
+
+/* Кнопка-триггер */
+.val-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--val-dark);
+    color: var(--val-white);
+    padding: 8px 16px;
+    border: 1px solid rgba(236, 232, 225, 0.2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%); /* Срезанный угол внизу справа */
+}
+
+    .val-profile-btn:hover {
+        border-color: var(--val-red);
+        background-color: var(--val-dark-accent);
+    }
+
+/* Аватар */
+.val-avatar img {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--val-red);
+    object-fit: cover;
+}
+
+/* Никнейм */
+.val-username {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Стрелочка */
+.val-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--val-white);
+    transition: transform 0.2s ease;
+    margin-left: 4px;
+}
+
+/* Поворот стрелки при активации */
+.val-toggle:checked ~ .val-profile-btn .val-arrow {
+    transform: rotate(180deg);
+    border-top-color: var(--val-red);
+}
+
+/* Выпадающий список */
+.val-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 200px;
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+    background-color: rgba(17, 20, 26, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--val-gray);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    /* Анимация появления */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+}
+
+/* Показываем список при клике */
+.val-toggle:checked ~ .val-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Пункты списка */
+.val-dropdown-item a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--val-white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.15s ease;
+}
+
+    /* Эффект наведения в стиле Valorant (смещение вправо и красная полоска) */
+    .val-dropdown-item a:hover {
+        background-color: var(--val-white);
+        color: var(--val-dark);
+        padding-left: 26px;
+    }
+
+    .val-dropdown-item a::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 0;
+        background-color: var(--val-red);
+        transition: width 0.15s ease;
+    }
+
+    .val-dropdown-item a:hover::before {
+        width: 6px;
+    }
+
+/* Разделитель */
+.val-border-divider {
+    height: 1px;
+    background-color: rgba(118, 128, 121, 0.3);
+    margin: 6px 0;
+}
+
+/* Кнопка выхода (особый ховер) */
+.val-logout a:hover {
+    background-color: var(--val-red);
+    color: var(--val-white);
+}
+
+    .val-logout a:hover::before {
+        background-color: var(--val-white);
+    }
+/* Кнопка входа для гостей */
+.val-login-btn {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 2px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--val-white);
+    background-color: var(--val-red); /* Фирменный красный цвет */
+    padding: 10px 26px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    /* Тот самый тактический скошенный угол */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+    .val-login-btn:hover {
+        background-color: var(--val-dark);
+        color: var(--val-white);
+        border-color: var(--val-red);
+        box-shadow: 0 0 15px rgba(255, 70, 85, 0.4); /* Неоновое свечение при наведении */
+    }
