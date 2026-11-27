@@ -1,0 +1,312 @@
+﻿.val-privacy-wrapper {
+    background-color: #0F1923;
+    color: #ECE8E1;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 48px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Тактическая сетка на фоне */
+.tactical-grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(236, 232, 225, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(236, 232, 225, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Анимация сканирующей линии радара */
+.scanner-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00F5D4, transparent);
+    box-shadow: 0 0 15px #00F5D4;
+    opacity: 0.35;
+    animation: scanMove 6s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes scanMove {
+    0% {
+        top: -5%;
+    }
+
+    100% {
+        top: 105%;
+    }
+}
+
+.dossier-container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Верхняя панель терминала */
+.terminal-bar {
+    background-color: #14191E;
+    border: 1px solid rgba(236, 232, 225, 0.15);
+    border-bottom: none;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.terminal-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+}
+
+    .dot.red {
+        background-color: #FF4655;
+    }
+
+    .dot.yellow {
+        background-color: #FFB800;
+    }
+
+    .dot.cyan {
+        background-color: #00F5D4;
+    }
+
+.terminal-path {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #8B978F;
+    margin-left: 8px;
+}
+
+.clearance-badge {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    color: #00F5D4;
+    border: 1px solid #00F5D4;
+    padding: 2px 10px;
+    letter-spacing: 1px;
+}
+
+/* Основной блок досье */
+.dossier-sheet {
+    background-color: #1F2326;
+    border: 1px solid rgba(236, 232, 225, 0.15);
+    border-top: 4px solid #FF4655;
+    padding: 40px;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+}
+
+/* Декоративный штамп */
+.stamp-box {
+    position: absolute;
+    top: 32px;
+    right: 36px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #FF4655;
+    border: 2px solid #FF4655;
+    padding: 4px 12px;
+    transform: rotate(3deg);
+    opacity: 0.85;
+    user-select: none;
+}
+
+.doc-code {
+    font-family: 'Oswald', sans-serif;
+    color: #FF4655;
+    font-size: 13px;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.dossier-header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 38px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.doc-sub {
+    color: #8B978F;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+/* Интерактивные засекреченные слова [REDACTED] */
+.redacted, .redacted-demo {
+    background-color: #0F1923;
+    color: transparent;
+    border-bottom: 2px solid #FF4655;
+    padding: 1px 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    user-select: none;
+}
+
+    .redacted:hover, .redacted-demo:hover {
+        background-color: rgba(0, 245, 212, 0.12);
+        color: #00F5D4;
+        border-bottom-color: #00F5D4;
+    }
+
+/* Список пунктов протокола */
+.protocols-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.protocol-item {
+    display: flex;
+    gap: 20px;
+    background-color: rgba(15, 25, 35, 0.55);
+    border: 1px solid rgba(236, 232, 225, 0.08);
+    padding: 20px;
+    transition: 0.2s ease;
+}
+
+    .protocol-item:hover {
+        border-color: rgba(255, 70, 85, 0.5);
+        background-color: rgba(15, 25, 35, 0.85);
+    }
+
+.item-index {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #FF4655;
+    line-height: 1;
+    padding-top: 2px;
+}
+
+.item-body h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 19px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    color: #ECE8E1;
+}
+
+.item-body p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #9BA59E;
+}
+
+/* Подвал документа */
+/* Подвал документа */
+.dossier-footer {
+    border-top: 1px solid rgba(236, 232, 225, 0.15);
+    padding-top: 24px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.signature-block {
+    text-align: left;
+}
+
+.sig-label {
+    display: block;
+    font-size: 11px;
+    color: #8B978F;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.sig-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    color: #00F5D4;
+    letter-spacing: 1px;
+}
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.val-btn-small {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 11px 22px;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+    /* Красная кнопка "НА ГЛАВНУЮ" */
+    .val-btn-small.btn-red {
+        background-color: #FF4655 !important;
+        color: #ECE8E1 !important;
+        border: 1px solid #FF4655;
+    }
+
+        .val-btn-small.btn-red:hover {
+            background-color: #d93644 !important;
+            color: #FFFFFF !important;
+            transform: translateY(-2px);
+        }
+
+    /* Бирюзовая кнопка "В МЕНЮ НАПИТКОВ" */
+    .val-btn-small.btn-cyan {
+        background-color: rgba(0, 245, 212, 0.06) !important;
+        border: 1px solid #00F5D4;
+        color: #00F5D4 !important;
+    }
+
+        .val-btn-small.btn-cyan:hover {
+            background-color: rgba(0, 245, 212, 0.18) !important;
+            color: #FFFFFF !important;
+            transform: translateY(-2px);
+        }
+
+@media (max-width: 680px) {
+    .stamp-box {
+        position: static;
+        display: inline-block;
+        margin-bottom: 16px;
+    }
+
+    .dossier-sheet {
+        padding: 24px;
+    }
+
+    .dossier-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

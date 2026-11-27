@@ -1,10 +1,93 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Секретный протокол | KINGDOM COFFEE";
+}
+@section PrivacyStyle {
+    <link rel="stylesheet" href="~/css/PrivacyStyle.css" />
 }
 
-    <div>
-    <h1>@ViewData["Title"]</h1>
+<div class="val-privacy-wrapper">
+    <!-- Фоновая тактическая сетка и сканер -->
+    <div class="tactical-grid-bg"></div>
+    <div class="scanner-line"></div>
 
-    <p>Use this page to detail your site's privacy policy.</p>
-    <a asp-controller="home" asp-action="index">На главную</a>
+    <div class="dossier-container">
+        <!-- Верхняя плашка терминала -->
+        <div class="terminal-bar">
+            <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot cyan"></span>
+                <span class="terminal-path">ROOT // KINGDOM_NET / CYPHER_VAULT / PRIVACY_PROTOCOL.DAT</span>
+            </div>
+            <span class="clearance-badge">CLEARANCE: LEVEL 4</span>
+        </div>
+
+        <!-- Основной лист досье -->
+        <div class="dossier-sheet">
+            <div class="stamp-box">CLASSIFIED // OMEGA-SAFE</div>
+
+            <header class="dossier-header">
+                <span class="doc-code">// ДИРЕКТИВА БЕЗОПАСНОСТИ № 09-VLR</span>
+                <h1>ПРОТОКОЛ ЗАЩИТЫ ДАННЫХ</h1>
+                <p class="doc-sub">
+                    Наведите курсор на <span class="redacted-demo">засекреченные блоки</span>, чтобы снять гриф секретности.
+                </p>
+            </header>
+
+            <div class="protocols-list">
+                <!-- Пункт 1 -->
+                <article class="protocol-item">
+                    <div class="item-index">01</div>
+                    <div class="item-body">
+                        <h3>ТЕЛЕМЕТРИЯ И ПОЗЫВНЫЕ АГЕНТОВ</h3>
+                        <p>
+                            Система Kingdom Coffee фиксирует только ваш позывной, почту и любимый рецепт.
+                            Реальные координаты баз и маршруты вылетов на
+                            <span class="redacted" title="Наведите для расшифровки">Айсбокс и Лотус</span>
+                            автоматически стираются из логов каждые 24 часа.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Пункт 2 -->
+                <article class="protocol-item">
+                    <div class="item-index">02</div>
+                    <div class="item-body">
+                        <h3>ШИФРОВАНИЕ КОДОВ ДОСТУПА</h3>
+                        <p>
+                            Ваши пароли защищены многослойным алгоритмом
+                            <span class="redacted" title="Наведите для расшифровки">«Турель-256» от Киллджой</span>.
+                            Даже если камеры Сайфера перехватят трафик, злоумышленники увидят только рецепт двойного эспрессо.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Пункт 3 -->
+                <article class="protocol-item">
+                    <div class="item-index">03</div>
+                    <div class="item-body">
+                        <h3>РАДИАНИТ-ПОИНТЫ И ФАЙЛЫ COOKIE</h3>
+                        <p>
+                            Мы используем маячки cookie исключительно для сохранения вашей текущей сессии в баре
+                            и точного зачисления <span class="redacted" title="Наведите для расшифровки">бонусных RP на счёт</span>.
+                            Никакой передачи данных корпорации <span class="redacted" title="Наведите для расшифровки">Земли Омега</span>.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Подвал документа с подписью -->
+            <footer class="dossier-footer">
+                <div class="signature-block">
+                    <span class="sig-label">УТВЕРЖДЕНО КОМАНДОВАНИЕМ:</span>
+                    <span class="sig-name">BRIMSTONE // PROTOCOL LEADER</span>
+                </div>
+
+                <div class="footer-actions">
+                    <a asp-controller="Menu" asp-action="Menu" class="val-btn-small btn-cyan">В МЕНЮ НАПИТКОВ</a>
+                    <a asp-controller="Home" asp-action="Index" class="val-btn-small btn-red">НА ГЛАВНУЮ</a>
+                </div>
+            </footer>
+        </div>
     </div>
+</div>

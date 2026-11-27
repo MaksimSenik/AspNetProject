@@ -11,11 +11,21 @@ namespace WebApplication1.Controllers.Profile
 {
     public class ProfileController : Controller
     {
-        public IActionResult Profile() 
+        public IActionResult Profile(int id)
         {
-            ProfileRepasitory.GetProfiles();
-            return View(ProfileRepasitory.profiles);
+            var allProfiles = ProfileRepasitory.GetProfiles();
+
+            foreach (var profile in allProfiles)
+            {
+                if (profile.Id == id)
+                {
+                    return View(profile);
+                }
+            }
+
+            return RedirectToAction("LogIn", "LogIn");
         }
-        
+
+
     }
 }

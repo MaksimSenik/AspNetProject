@@ -8,26 +8,30 @@ namespace WebApplication1.Controllers
 {
     public class LogInController : Controller
     {
-        public IActionResult LogIn() 
-        { 
+        [HttpGet]
+        public IActionResult LogIn()
+        {
             return View();
         }
+
+        [HttpPost]
         public IActionResult Log_In(string login, string password)
         {
             var allProfiles = ProfileRepasitory.GetProfiles();
 
-
             foreach (var profile in allProfiles)
             {
-
                 if (profile.Login == login && profile.Password == password)
                 {
-
-                    return Content($"Добро пожаловать, {profile.Login}!");
+                    return RedirectToAction("Profile", "Profile", new { id = profile.Id });
                 }
             }
-            return View();
 
+            return View("LogIn");
         }
+
     }
+
 }
+
+

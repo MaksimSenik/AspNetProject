@@ -1,49 +1,197 @@
-﻿/* Основные стили ссылки-кнопки в контейнере text-center */
-.text-center > a {
-    position: relative;
-    display: inline-block;
-    background-color: #0f1923; /* Темный фон кнопки */
-    color: #ece8e1; /* Светло-серый цвет текста */
-    padding: 12px 36px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none; /* Убираем подчеркивание ссылки */
-    outline: none;
-    cursor: pointer;
-    overflow: hidden; /* Скрываем выходящую за границы заливку */
-    z-index: 1; /* Базовый слой для контекста наложения */
-    /* Имитация двойной рамки (внешняя тонкая граница) */
-    box-shadow: 0 0 0 2px #0f1923, 0 0 0 3px rgba(255, 70, 85, 0.4);
-    transition: box-shadow 0.2s ease, color 0.15s ease;
+﻿.val-home {
+    background-color: #0F1923;
+    color: #ECE8E1;
+    font-family: 'Inter', sans-serif;
+    padding: 40px 20px 80px;
+    min-height: 100vh;
 }
 
-    /* Эффект неоновой заливки при наведении (слой под текстом) */
-    .text-center > a::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: #ff4655; /* Фирменный неоновый цвет */
-        z-index: -1; /* Уводим слой под текст, чтобы он оставался читаемым */
-        transform: scaleX(0); /* Изначально сжато до нуля по горизонтали */
-        transform-origin: left; /* Заливка идет слева направо */
-        transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+.hero-section {
+    max-width: 1140px;
+    margin: 0 auto 64px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: center;
+    border-bottom: 1px solid rgba(236, 232, 225, 0.15);
+    padding-bottom: 48px;
+}
+
+.tactical-tag {
+    font-family: 'Oswald', sans-serif;
+    color: #FF4655;
+    font-size: 13px;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 56px;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.text-red {
+    color: #FF4655;
+}
+
+.text-cyan {
+    color: #00F5D4;
+}
+
+.hero-desc {
+    color: #8B978F;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 540px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.val-btn {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 14px 28px;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.2s;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.val-btn-red {
+    background-color: #FF4655;
+    color: #ECE8E1;
+}
+
+    .val-btn-red:hover {
+        background-color: #d93644;
+        color: #fff;
     }
 
-    /* --- СОСТОЯНИЕ ПРИ НАВЕДЕНИИ (HOVER) --- */
+.val-btn-outline {
+    border: 1px solid rgba(236, 232, 225, 0.3);
+    color: #ECE8E1;
+}
 
-    /* Делаем внешнюю рамку ярче */
-    .text-center > a:hover {
-        color: #0f1923; /* Инвертируем цвет текста на темный */
-        box-shadow: 0 0 0 2px #ff4655, 0 0 0 3px #ff4655;
+    .val-btn-outline:hover {
+        border-color: #ECE8E1;
+        background-color: rgba(236, 232, 225, 0.08);
     }
 
-        /* Запускаем анимацию заполнения цветом */
-        .text-center > a:hover::before {
-            transform: scaleX(1);
-        }
+/* Карточка сводки справа */
+.hero-status-card {
+    background-color: #1F2326;
+    border-left: 4px solid #FF4655;
+    padding: 24px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    color: #8B978F;
+    border-bottom: 1px solid rgba(236, 232, 225, 0.15);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.blink-dot {
+    color: #00F5D4;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(236, 232, 225, 0.1);
+}
+
+/* Сетка напитков */
+.featured-section {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.section-heading h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    margin-bottom: 28px;
+}
+
+.drinks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.drink-card {
+    background-color: #1F2326;
+    border: 1px solid rgba(236, 232, 225, 0.15);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.2s;
+}
+
+    .drink-card:hover {
+        border-color: #FF4655;
+        transform: translateY(-4px);
+    }
+
+.ability-key {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    color: #00F5D4;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.drink-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.drink-card p {
+    font-size: 14px;
+    color: #8B978F;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(236, 232, 225, 0.1);
+    padding-top: 12px;
+    font-family: 'Oswald', sans-serif;
+}
+
+.price {
+    font-size: 20px;
+}
+
+.rp-tag {
+    color: #00F5D4;
+    font-size: 14px;
+}
+
+@media (max-width: 850px) {
+    .hero-section, .drinks-grid {
+        grid-template-columns: 1fr;
+    }
+}

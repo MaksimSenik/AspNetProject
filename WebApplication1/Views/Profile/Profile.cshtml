@@ -1,4 +1,100 @@
-﻿@page
-@model WebApplication1.Views.Profile.IndexModel
+﻿@model WebApplication1.Models.Profile
+
 @{
+    ViewBag.Title = "Досье Агента | KINGDOM COFFEE";
+    // Если используете общий _Layout.cshtml, подключите шрифты и CSS там или в секции Styles
 }
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="~/css/ProfileStyle.css" rel="stylesheet" />
+
+<div class="valorant-profile-page">
+    <div class="bg-watermark">PROTOCOL // COFFEE</div>
+
+    <main class="container">
+        <header class="page-header">
+            <span class="subtitle">// БАЗА ДАННЫХ КОФЕЙНИ KINGDOM</span>
+            <h1>ПРОФИЛЬ АГЕНТА</h1>
+        </header>
+
+        @if (Model != null)
+        {
+            <div class="profile-grid">
+                <!-- Левая колонка: Карточка-пропуск -->
+                <aside class="agent-card">
+                    <div class="card-top-bar">
+                        <span class="badge-id">ID: #@Model.Id.ToString("D4")-VLR</span>
+                        <span class="badge-status">ONLINE</span>
+                    </div>
+
+                    <div class="avatar-wrapper">
+                        <img src="~/Content/Images/agents/default-agent.jpg" alt="Аватар агента">
+                        <div class="role-tag">@Model.roles.ToString().ToUpper()</div>
+                    </div>
+
+                    <div class="agent-info">
+                        @* Подставьте сюда актуальные имена свойств из вашего Profile.cs *@
+                        <h2 class="callsign">@Model.Login</h2>
+                        <p class="recruit-date">
+                            НА СЛУЖБЕ С: <strong>@Model.RegTime.ToString()</strong>
+                        </p>
+                    </div>
+
+                    <div class="rp-progress">
+                        <div class="rp-header">
+                            <span>РАДИАНИТ-ПОИНТЫ</span>
+                            <span class="rp-value">750 / 1000 RP</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <p class="rp-hint">До бесплатного «Раф Феникс» осталось 250 RP</p>
+                    </div>
+
+                    @Html.ActionLink("РЕДАКТИРОВАТЬ ДОСЬЕ", "Edit", "Profile", new { id = Model.Id }, new { @class = "btn-valorant btn-outline", style = "display:block; text-align:center; text-decoration:none;" })
+                </aside>
+
+                <!-- Правая колонка: Напитки и история -->
+                <section class="agent-details">
+                    <div class="tactical-box">
+                        <div class="box-header">
+                            <h3>01 // ОСНОВНОЙ LOADOUT (ЛЮБИМЫЙ ЗАКАЗ)</h3>
+                            <span class="tag-accent">ГОТОВ К ВЫДАЧЕ</span>
+                        </div>
+                        <div class="loadout-content">
+                            <div class="drink-info">
+                                <h4>ДЫМ ОМЕНА (OMEN'S SHADOW LATTE)</h4>
+                                <p>Объём: 400 мл • Молоко: Овсяное • Сироп: Черника + активированный уголь</p>
+                            </div>
+                            @using (Html.BeginForm("RepeatOrder", "Order", FormMethod.Post))
+                            {
+                                @Html.Hidden("profileId", Model.Id)
+                                <button type="submit" class="btn-valorant btn-primary">ПОВТОРИТЬ ЗАКАЗ • 340 ₽</button>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="tactical-box">
+                        <div class="box-header">
+                            <h3>02 // ПОСЛЕДНИЕ ДЕПЛОИ (ИСТОРИЯ)</h3>
+                        </div>
+                        <ul class="order-list">
+                            <li class="order-item">
+                                <div class="order-meta">
+                                    <span class="order-name">ВСПЫШКА ФЕНИКСА (РАФ ЧИЛИ-АПЕЛЬСИН)</span>
+                                    <span class="order-date">25.11.2026 • 18:40</span>
+                                </div>
+                                <div class="order-right">
+                                    <span class="order-rp">+45 RP</span>
+                                    <span class="order-price">360 ₽</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        }
+    </main>
+</div>

@@ -1,2 +1,353 @@
-﻿body {
+﻿:root {
+    --bg-dark: #0F1923;
+    --bg-card: #1F2326;
+    --bg-card-hover: #272C30;
+    --accent-red: #FF4655;
+    --accent-red-hover: #E03A48;
+    --accent-cyan: #00F5D4;
+    --text-light: #ECE8E1;
+    --text-muted: #8B978F;
+    --border-color: rgba(236, 232, 225, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    padding: 0;
+}
+
+/* Фоновый водяной знак в стиле интерфейса Valorant */
+.bg-watermark {
+    position: fixed;
+    top: 5%;
+    right: -5%;
+    font-family: 'Oswald', sans-serif;
+    font-size: 120px;
+    font-weight: 700;
+    color: rgba(236, 232, 225, 0.03);
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: 8px;
+    z-index: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Шапка страницы в виде вкладки справа */
+.page-header {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    text-align: right;
+    background-color: var(--bg-card);
+    border-top: 2px solid var(--accent-red);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 32px;
+    padding: 20px 28px 24px 64px;
+    clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
+}
+
+.subtitle {
+    color: var(--accent-red);
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    line-height: 1.1;
+}
+
+/* Сетка профиля */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* Карточка агента со скошенным углом */
+.agent-card {
+    background-color: var(--bg-card);
+    border-top: 4px solid var(--accent-red);
+    padding: 24px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+}
+
+.card-top-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.badge-status {
+    color: var(--accent-cyan);
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+    .avatar-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: contrast(1.05);
+    }
+
+.role-tag {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-red);
+    color: var(--text-light);
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    padding: 4px 12px;
+    letter-spacing: 1px;
+}
+
+.callsign {
+    font-size: 32px;
+    margin-bottom: 4px;
+}
+
+.recruit-date {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+    .recruit-date strong {
+        color: var(--text-light);
+    }
+
+/* Шкала Радианит-поинтов */
+.rp-progress {
+    background: rgba(15, 25, 35, 0.6);
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 24px;
+}
+
+.rp-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.rp-value {
+    color: var(--accent-cyan);
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background-color: #0F1923;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--accent-cyan);
+}
+
+.rp-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Правые блоки */
+.agent-details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.tactical-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    position: relative;
+}
+
+    .tactical-box::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        width: 12px;
+        height: 12px;
+        border-top: 2px solid var(--accent-red);
+        border-left: 2px solid var(--accent-red);
+    }
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+    .box-header h3 {
+        font-size: 18px;
+        color: var(--text-light);
+    }
+
+.tag-accent {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    padding: 2px 8px;
+}
+
+.loadout-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.drink-info h4 {
+    font-size: 22px;
+    color: var(--accent-red);
+    margin-bottom: 6px;
+}
+
+.drink-info p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* Список заказов */
+.order-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background-color: rgba(15, 25, 35, 0.5);
+    border-left: 3px solid var(--text-muted);
+    transition: 0.2s ease;
+}
+
+    .order-item:hover {
+        background-color: var(--bg-card-hover);
+        border-left-color: var(--accent-red);
+    }
+
+.order-name {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.order-date {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.order-right {
+    text-align: right;
+}
+
+.order-rp {
+    display: block;
+    font-size: 12px;
+    color: var(--accent-cyan);
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.order-price {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+}
+
+/* Кнопки в стиле Valorant */
+.btn-valorant {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.btn-primary {
+    background-color: var(--accent-red);
+    color: var(--text-light);
+}
+
+    .btn-primary:hover {
+        background-color: var(--accent-red-hover);
+    }
+
+.btn-outline {
+    width: 100%;
+    background-color: transparent;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+}
+
+    .btn-outline:hover {
+        background-color: rgba(236, 232, 225, 0.08);
+        border-color: var(--text-light);
+    }
+
+/* Адаптив для мобильных */
+@media (max-width: 820px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
 }

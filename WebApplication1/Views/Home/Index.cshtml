@@ -1,13 +1,83 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "KINGDOM COFFEE // PROTOCOL";
 }
-@section IndexStyle
-{
-    <link rel = "stylesheet" href = "~/css/IndexStyle.css" />
+@section IndexStyle {
+    <link rel="stylesheet" href="~/css/IndexStyle.css" />
 }
 
-    <div class="text-center">
-        <h1>@ViewData["Title"]</h1>
-        <a asp-controller="Products" asp-action="Menu">Меню</a>
+<div class="val-home">
+    <!-- Главный баннер (Hero Section) -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="tactical-tag">// СЕКТОР: РАДИАНИТ-БАР • СТАТУС: ОТКРЫТО</span>
+            <h1 class="hero-title">ЗАРЯДИСЬ ПЕРЕД <span class="text-red">ДЕПЛОЕМ</span></h1>
+            <p class="hero-desc">
+                Официальная точка снабжения агентов протокола VALORANT.
+                Авторский кофе на основе очищенного радианита, тактические десерты и мгновенная выдача перед вылетом на точку.
+            </p>
+            <div class="hero-actions">
+                <a asp-controller="Products" asp-action="Menu" class="val-btn val-btn-red">ОТКРЫТЬ АРСЕНАЛ НАПИТКОВ</a>
+                <a asp-controller="LogIn" asp-action="LogIn" class="val-btn val-btn-outline">ДОСЬЕ АГЕНТА</a>
+            </div>
+        </div>
 
-    </div>
+        <div class="hero-status-card">
+            <div class="status-header">
+                <span>СВОДКА СМЕНЫ</span>
+                <span class="blink-dot">● LIVE</span>
+            </div>
+            <div class="status-row">
+                <span>АКТИВНЫЙ СОРТ:</span>
+                <strong>ETHIOPIA // RADIANITE ROAST</strong>
+            </div>
+            <div class="status-row">
+                <span>ВРЕМЯ ВЫДАЧИ:</span>
+                <strong>~ 2 МИН 30 СЕК</strong>
+            </div>
+            <div class="status-row">
+                <span>БОНУС СМЕНЫ:</span>
+                <strong class="text-cyan">X2 RP ЗА ЭСПРЕССО</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок: Хиты кофейни (Способности) -->
+    <section class="featured-section">
+        <div class="section-heading">
+            <span class="tactical-tag">// ВЫБОР АГЕНТОВ</span>
+            <h2>СИГНАТУРНЫЕ СПОСОБНОСТИ</h2>
+        </div>
+
+        <div class="drinks-grid">
+            <article class="drink-card">
+                <span class="ability-key">[Q] СИГНАТУРА</span>
+                <h3>ДЫМ ОМЕНА</h3>
+                <p>Чёрный латте с активированным углём, экстрактом черники и двойным ристретто. Максимальная концентрация в темноте.</p>
+                <div class="card-footer">
+                    <span class="price">340 ₽</span>
+                    <span class="rp-tag">+35 RP</span>
+                </div>
+            </article>
+
+            <article class="drink-card">
+                <span class="ability-key">[E] ЗАРЯД</span>
+                <h3>ВСПЫШКА ФЕНИКСА</h3>
+                <p>Горячий цитрусовый раф с перцем чили и карамелью. Мгновенно восстанавливает энергию после тяжёлого раунда.</p>
+                <div class="card-footer">
+                    <span class="price">360 ₽</span>
+                    <span class="rp-tag">+45 RP</span>
+                </div>
+            </article>
+
+            <article class="drink-card">
+                <span class="ability-key">[X] УЛЬТИМЕЙТ</span>
+                <h3>СФЕРА СЕЙДЖ</h3>
+                <p>Освежающий айс-матча латте на кокосовом молоке с мятой и лаймом. Полное восстановление HP.</p>
+                <div class="card-footer">
+                    <span class="price">330 ₽</span>
+                    <span class="rp-tag">+40 RP</span>
+                </div>
+            </article>
+        </div>
+    </section>
+</div>

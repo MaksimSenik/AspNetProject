@@ -23,7 +23,7 @@ namespace WebApplication1.Controllers.Profile
                     {
                         while (reader.Read())
                         {                           
-                            profiles.Add(new Models.Profile(reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.GetString(4), (Models.Profile.Role)Enum.Parse(typeof(Models.Profile.Role),reader.GetString(5))));
+                            profiles.Add(new Models.Profile(reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.GetDateTime(4).ToString(), (Models.Profile.Role)Enum.Parse(typeof(Models.Profile.Role),reader.GetString(5))));
                         }
                     }
                 }
